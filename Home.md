@@ -38,4 +38,5 @@ These two functions in their present state house the ability to create model spe
 The code for `internal_make_spec_tbl()` [is here](https://www.spsanderson.com/tidyAML/reference/internal_make_spec_tbl.html) so it would be good to get familiar with that function along with the aforementioned. 
 
 [`fast_classification_parsnip_spec_tbl()`](https://github.com/spsanderson/tidyAML/blob/HEAD/R/utils-class-to-parsnip.R)
+
 [`fast_regression_parsnip_spec_tbl()`](https://github.com/spsanderson/tidyAML/blob/HEAD/R/utils-reg-to-parsnip.R)
