@@ -24,3 +24,13 @@ From GitHub:
 if (!require(devtools)){install.packages("devtools"))
 devtools::install_github("spsanderson/tidyAML")
 ```
+
+## Foundations
+
+The foundations of this package besides `{tidymodels}` are the two following functions:
+
+* `internal_make_spc_tbl()` which feeds the following two:
+* `fast_classification_parsnip_spec_tbl()`
+* `fast_regression_parsnip_spec_tbl()`
+
+These two functions in their present state house the ability to create model specifications. The code for `internal_make_spec_tbl()` [is here](https://github.com/spsanderson/tidyAML/blob/98421368751dae4fdab09446555fb086da0d61a3/R/internals-make-spec-tbl.R)
