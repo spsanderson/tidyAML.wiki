@@ -1,1 +1,2 @@
-Welcome to the tidyAML wiki!
+# Welcome to the tidyAML wiki!
+
