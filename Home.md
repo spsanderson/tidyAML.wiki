@@ -9,3 +9,18 @@ Some ideas are that we should be able to generate regression models on the fly w
 The idea is not to re-write the excellent work the `{tidymodels}` team has done (because it’s not possible) but rather to try and make an enhanced easy to use set of functions that do what they say and can generate many models and predictions at once.
 
 This is similar to the great h2o package, but, `{tidyAML}` does not require java to be setup properly like h2o because `{tidyAML}` is built on `{tidymodels}`.
+
+## Installation
+
+You can install the `{tidyAML}` package in one of two ways, it is both published on CRAN and here on GitHub.
+
+From CRAN:
+```r
+install.packages("tidyAML")
+```
+
+From GitHub:
+```r
+if (!require(devtools)){install.packages("devtools"))
+devtools::install_github("spsanderson/tidyAML")
+```
