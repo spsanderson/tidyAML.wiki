@@ -1,2 +1,11 @@
-# Welcome to the tidyAML wiki!
+# Welcome to the `{tidyAML}` wiki!
 
+## Introduction
+
+Welcome to `{tidyAML}` which is a new R package that makes it easy to use the `{tidymodels}` ecosystem to perform automated machine learning (AutoML). This package provides a simple and intuitive interface that allows users to quickly generate machine learning models without worrying about the underlying details. It also includes a safety mechanism that ensures that the package will fail gracefully if any required extension packages are not installed on the user’s machine. With `{tidyAML}`, users can easily build high-quality machine learning models in just a few lines of code. Whether you are a beginner or an experienced machine learning practitioner, `{tidyAML}` has something to offer.
+
+Some ideas are that we should be able to generate regression models on the fly without having to actually go through the process of building the specification, especially if it is a non-tuning model, meaning we are not planing on tuning hyper-parameters like penalty and cost.
+
+The idea is not to re-write the excellent work the `{tidymodels}` team has done (because it’s not possible) but rather to try and make an enhanced easy to use set of functions that do what they say and can generate many models and predictions at once.
+
+This is similar to the great h2o package, but, `{tidyAML}` does not require java to be setup properly like h2o because `{tidyAML}` is built on `{tidymodels}`.
