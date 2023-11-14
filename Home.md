@@ -33,4 +33,9 @@ The foundations of this package besides `{tidymodels}` are the two following fun
 * `fast_classification_parsnip_spec_tbl()`
 * `fast_regression_parsnip_spec_tbl()`
 
-These two functions in their present state house the ability to create model specifications. The code for `internal_make_spec_tbl()` [is here](https://github.com/spsanderson/tidyAML/blob/98421368751dae4fdab09446555fb086da0d61a3/R/internals-make-spec-tbl.R)
+These two functions in their present state house the ability to create model specifications. 
+
+The code for `internal_make_spec_tbl()` [is here](https://www.spsanderson.com/tidyAML/reference/internal_make_spec_tbl.html) so it would be good to get familiar with that function along with the aforementioned. 
+
+[`fast_classification_parsnip_spec_tbl()`](https://github.com/spsanderson/tidyAML/blob/HEAD/R/utils-class-to-parsnip.R)
+[`fast_regression_parsnip_spec_tbl()`](https://github.com/spsanderson/tidyAML/blob/HEAD/R/utils-reg-to-parsnip.R)
