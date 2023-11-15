@@ -1,6 +1,8 @@
 # Current Models
 
-The currently supported models deal with regression and classification. Currently there are 39 regression models which are as follows:
+The currently supported models deal with regression and classification. This page will list them.
+
+## Regression Models Currently Supported (39):
 
 | Package       | Algorithm          |
 |---------------|--------------------|
