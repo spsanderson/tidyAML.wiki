@@ -48,4 +48,39 @@ The currently supported models deal with regression and classification. This pag
 | kernlab       | svm_poly           |
 | kernlab       | svm_rbf            |
 
+## Classification Models Currently Supported (31):
+
+| Package          | Algorithm             |
+|------------------|-----------------------|
+| earth            | bag_mars              |
+| bag_mars         | earth                 |
+| discrim_flexible | dbarts                |
+| bart             | MASS                  |
+| discrim_linear   | mda                   |
+| discrim_linear   | sda                   |
+| discrim_linear   | sparsediscrim         |
+| discrim_quad     | MASS                  |
+| discrim_quad     | sparsediscrim         |
+| discrim_regularized | klaR                |
+| gen_additive_mod | mgcv                  |
+| logistic_reg     | brulee                |
+| logistic_reg     | gee                   |
+| logistic_reg     | glm                   |
+| logistic_reg     | glmer                 |
+| logistic_reg     | glmnet                |
+| logistic_reg     | LiblineaR             |
+| mars             | earth                 |
+| mlp              | brulee                |
+| mlp              | nnet                  |
+| multinom_reg     | brulee                |
+| multinom_reg     | glmnet                |
+| multinom_reg     | nnet                  |
+| naive_Bayes      | klaR                  |
+| nearest_neighbor | kknn                  |
+| rule_fit         | xrf                   |
+| svm_linear       | kernlab               |
+| svm_linear       | LiblineaR             |
+| svm_poly         | kernlab               |
+| svm_rbf          | kernlab               |
+| svm_rbf          | liquidSVM             |
 
