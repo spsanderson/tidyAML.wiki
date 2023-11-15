@@ -40,3 +40,7 @@ The code for `internal_make_spec_tbl()` [is here](https://www.spsanderson.com/ti
 [`fast_classification_parsnip_spec_tbl()`](https://github.com/spsanderson/tidyAML/blob/HEAD/R/utils-class-to-parsnip.R)
 
 [`fast_regression_parsnip_spec_tbl()`](https://github.com/spsanderson/tidyAML/blob/HEAD/R/utils-reg-to-parsnip.R)
+
+## Vision
+
+All `parsnip` supported engines and the `parsnip` extensions should be supported by `{tidyAML}` This will take effort. Right now, there is a single function that creates the model specifications using the `purrr` library. It might be necessary that separate functions be created for all models if future models not already supported here necessitate that. The goal is to keep the code homogeneous, so any like function/method should be written exactly the same.
