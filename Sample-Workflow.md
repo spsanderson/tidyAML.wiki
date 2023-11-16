@@ -198,4 +198,110 @@ NULL
 8  29.6
 ```
 
+Again we see that `gee` failed.
+
 ## Using broom
+
+Since this package is based off of and build off of `parsnip` it fits nicely within the `tidymodels` ecosystem. This means we can use things like broom on the models. Let's take a look:
+
+### `broom::tidy`
+
+```r
+> frt_tbl |> pull(fitted_wflw) |> map(broom::tidy)
+[[1]]
+# A tibble: 11 × 5
+   term        estimate std.error statistic p.value
+   <chr>          <dbl>     <dbl>     <dbl>   <dbl>
+ 1 (Intercept)  42.7      20.6        2.07   0.0589
+ 2 cyl          -2.00      1.20      -1.67   0.120 
+ 3 disp         -0.0225    0.0174    -1.30   0.218 
+ 4 hp            0.0358    0.0246     1.46   0.169 
+ 5 drat          1.91      1.66       1.15   0.272 
+ 6 wt           -0.358     1.89      -0.189  0.853 
+ 7 qsec         -0.146     0.773     -0.188  0.853 
+ 8 vs            0.231     2.02       0.114  0.911 
+ 9 am            3.58      2.09       1.71   0.111 
+10 gear         -2.94      1.66      -1.77   0.100 
+11 carb         -1.26      0.738     -1.71   0.111 
+
+[[2]]
+# A tibble: 0 × 0
+
+[[3]]
+# A tibble: 11 × 5
+   term        estimate std.error statistic p.value
+   <chr>          <dbl>     <dbl>     <dbl>   <dbl>
+ 1 (Intercept)  42.7      20.6        2.07   0.0589
+ 2 cyl          -2.00      1.20      -1.67   0.120 
+ 3 disp         -0.0225    0.0174    -1.30   0.218 
+ 4 hp            0.0358    0.0246     1.46   0.169 
+ 5 drat          1.91      1.66       1.15   0.272 
+ 6 wt           -0.358     1.89      -0.189  0.853 
+ 7 qsec         -0.146     0.773     -0.188  0.853 
+ 8 vs            0.231     2.02       0.114  0.911 
+ 9 am            3.58      2.09       1.71   0.111 
+10 gear         -2.94      1.66      -1.77   0.100 
+11 carb         -1.26      0.738     -1.71   0.111 
+```
+
+### `broom::glance`
+
+```r
+> frt_tbl |> pull(fitted_wflw) |> map(broom::glance)
+[[1]]
+# A tibble: 1 × 12
+  r.squared adj.r.squared sigma statistic   p.value    df logLik   AIC   BIC deviance df.residual  nobs
+      <dbl>         <dbl> <dbl>     <dbl>     <dbl> <dbl>  <dbl> <dbl> <dbl>    <dbl>       <int> <int>
+1     0.937         0.888  2.13      19.3   3.35e-6    10  -44.9  114.  128.     59.1          13    24
+
+[[2]]
+# A tibble: 0 × 0
+
+[[3]]
+# A tibble: 1 × 8
+  null.deviance df.null logLik   AIC   BIC deviance df.residual  nobs
+          <dbl>   <int>  <dbl> <dbl> <dbl>    <dbl>       <int> <int>
+1          937.      23  -44.9  114.  128.     59.1          13    24
+```
+
+### `broom::augment`
+
+```r
+> frt_tbl |> pull(fitted_wflw) |> map(\(x) x |> broom::augment(new_data = mtcars))
+[[1]]
+# A tibble: 32 × 12
+     mpg   cyl  disp    hp  drat    wt  qsec    vs    am  gear  carb .pred
+ * <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl>
+ 1  21       6  160    110  3.9   2.62  16.5     0     1     4     4  22.0
+ 2  21       6  160    110  3.9   2.88  17.0     0     1     4     4  21.8
+ 3  22.8     4  108     93  3.85  2.32  18.6     1     1     4     1  30.2
+ 4  21.4     6  258    110  3.08  3.22  19.4     1     0     3     1  20.9
+ 5  18.7     8  360    175  3.15  3.44  17.0     0     0     3     2  15.9
+ 6  18.1     6  225    105  2.76  3.46  20.2     1     0     3     1  20.7
+ 7  14.3     8  360    245  3.21  3.57  15.8     0     0     3     4  16.1
+ 8  24.4     4  147.    62  3.69  3.19  20       1     0     4     2  22.6
+ 9  22.8     4  141.    95  3.92  3.15  22.9     1     0     4     2  23.9
+10  19.2     6  168.   123  3.92  3.44  18.3     1     0     4     4  18.4
+# ℹ 22 more rows
+# ℹ Use `print(n = ...)` to see more rows
+
+[[2]]
+# A tibble: 0 × 0
+
+[[3]]
+# A tibble: 32 × 12
+     mpg   cyl  disp    hp  drat    wt  qsec    vs    am  gear  carb .pred
+ * <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl> <dbl>
+ 1  21       6  160    110  3.9   2.62  16.5     0     1     4     4  22.0
+ 2  21       6  160    110  3.9   2.88  17.0     0     1     4     4  21.8
+ 3  22.8     4  108     93  3.85  2.32  18.6     1     1     4     1  30.2
+ 4  21.4     6  258    110  3.08  3.22  19.4     1     0     3     1  20.9
+ 5  18.7     8  360    175  3.15  3.44  17.0     0     0     3     2  15.9
+ 6  18.1     6  225    105  2.76  3.46  20.2     1     0     3     1  20.7
+ 7  14.3     8  360    245  3.21  3.57  15.8     0     0     3     4  16.1
+ 8  24.4     4  147.    62  3.69  3.19  20       1     0     4     2  22.6
+ 9  22.8     4  141.    95  3.92  3.15  22.9     1     0     4     2  23.9
+10  19.2     6  168.   123  3.92  3.44  18.3     1     0     4     4  18.4
+# ℹ 22 more rows
+# ℹ Use `print(n = ...)` to see more rows
+```
